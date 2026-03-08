@@ -20,13 +20,6 @@ if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
     sleep 30
 fi
 
-echo "Waiting for RDP to become available..."
-
-while ! nc -z ${RDP_HOST} ${RDP_PORT}; do   
-  echo "RDP is not ready yet... retrying in 2 seconds"
-  sleep 2
-done
-
 echo "Connecting via RDP..."
 
 xfreerdp3 /v:${RDP_HOST} /u:Docker /p:admin /f
