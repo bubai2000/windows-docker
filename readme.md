@@ -13,7 +13,9 @@ chmod +x setup.sh
 ./setup.sh
 ```
 
-Feel free to use your own version of Windows 11, download links are available on [Massgrave.dev](https://massgrave.dev/)
+Monitor the installation after setup at [localhost](http://localhost:8006/)
+
+Also, feel free to use your own version of Windows 11 by updating the entries in `setup.sh`. Download links are available at [Massgrave.dev](https://massgrave.dev/genuine-installation-media)
 
 ### 2. Launch & Connect
 
@@ -30,7 +32,7 @@ chmod +x run-windows.sh
 
 This setup is built upon the incredible work of the following projects:
 
-* **[Dockur/Windows](https://github.com/dockur/windows)** - For maintaining the Docker image that makes Windows-on-Linux possible and performant.
+* **[Dockur/Windows](https://github.com/dockur/windows)** - For maintaining the Docker image that makes Windows-on-Docker possible and performant.
 * **[Massgrave.dev](https://massgrave.dev/)** - For providing the Windows ISOs, MS Office setup files and gold standard of Windows activation.
 
 ---
@@ -47,4 +49,10 @@ Ensure your user is part of the `docker` group:
 sudo usermod -aG docker $USER
 ```
 
-*You will need to log out and back in for this to take effect.*
+*You will need to log out (or preferably reboot if feasible) and log back in for this to take effect.*
+
+---
+
+### Note on Updates and Restarts
+
+Monitor updates and restarts at [localhost](http://localhost:8006/)
