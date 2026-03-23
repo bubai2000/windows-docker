@@ -3,8 +3,8 @@ services:
     image: dockurr/windows
     container_name: windows
     environment:
-      RAM_SIZE: "3G"
-      CPU_CORES: "4"
+      RAM_SIZE: "6G"
+      CPU_CORES: "6"
     devices:
       - /dev/kvm
       - /dev/net/tun

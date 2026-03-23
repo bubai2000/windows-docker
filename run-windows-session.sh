@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+COMPOSE_FILE_NAME="compose.windows.yaml"
 CONTAINER_NAME="windows"
 RDP_HOST="localhost"
 RDP_PORT="3389"
@@ -15,14 +16,12 @@ echo "Checking container status..."
 
 if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
     echo "Starting container ${CONTAINER_NAME}..."
-    docker start ${CONTAINER_NAME} >/dev/null
-    echo "Gracefully waiting 30 seconds"
-    sleep 30
+    docker compose -f "$COMPOSE_FILE_NAME" up -d
 fi
 
 echo "Connecting via RDP..."
 
-xfreerdp3 /v:${RDP_HOST} /u:Docker /p:admin /f
+xfreerdp3 /v:${RDP_HOST} /u:Docker /p:admin /dynamic-resolution
 
 echo "-----------------------------------"
 echo "Session ended."
