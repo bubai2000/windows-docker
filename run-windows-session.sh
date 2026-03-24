@@ -21,7 +21,7 @@ fi
 
 echo "Connecting via RDP..."
 
-xfreerdp3 /v:${RDP_HOST} /u:Docker /p:admin /dynamic-resolution
+xfreerdp3 /v:${RDP_HOST} /u:Docker /p:admin /dynamic-resolution /sound /microphone +home-drive
 
 echo "-----------------------------------"
 echo "Session ended."
