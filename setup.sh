@@ -15,7 +15,7 @@ if [ "$SETUP_CHOICE" == "1" ]; then
     ISO_FILE="windows.iso"
     # Please update your link and hash according to selected ISO
     ISO_URL="https://excellmedia.dl.sourceforge.net/project/tiny-11-releases/Tiny11-Pro-25H2/Tiny11-25H2-English-Pro-2026-03-15.iso?viasf=1"
-    EXPECTED_HASH="4f59662a96fc1da48c1b415d6c369d08af55ddd64e8f1c84e0166d9e50405d7a"
+    EXPECTED_HASH="b2a96f743fc541f76973c4bd9e7e073be7dd681335544129bea379d3a202911c"
 
     ACTUAL_HASH=""
     if [ -f "$ISO_FILE" ]; then
@@ -53,17 +53,16 @@ if ! systemctl is-active --quiet docker; then
 fi
 
 if id -nG "$USER_NAME" | grep -qw "docker"; then
-    echo "User '$USER_NAME' is already in the docker group."
+    echo "User '$USER_NAME' is already in the docker group. Proceeding with installation."
+    docker compose -f "$COMPOSE_FILE_NAME" up -d
 else
     echo "Adding user '$USER_NAME' to docker group..."
     sudo usermod -aG docker "$USER_NAME"
-fi
-
-read -p "You need to log-out and re-login for the changes to take effect: (1 for logout (recommended), 0 for execute as root): " USER_CHOICE
-
-if [ "$USER_CHOICE" == "1" ]; then
-    echo "Please log-out, after re-login execute: docker compose -f $COMPOSE_FILE_NAME up -d"
-else
-    echo "Executing compose as root!"
-    sudo docker compose -f "$COMPOSE_FILE_NAME" up -d
+    read -p "You need to log-out (or preferably reboot) and re-login for the changes to take effect: (1 for logout (recommended), 0 for execute as root): " USER_CHOICE
+    if [ "$USER_CHOICE" == "1" ]; then
+        echo "Please log-out, after re-login execute: docker compose -f $COMPOSE_FILE_NAME up -d"
+    else
+        echo "Executing compose as root!"
+        sudo docker compose -f "$COMPOSE_FILE_NAME" up -d
+    fi
 fi

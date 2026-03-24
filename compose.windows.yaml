@@ -16,7 +16,8 @@ services:
       - 3389:3389/udp
     volumes:
       - ./windows:/storage
-      - ./windows_shared:/shared # Shared folder between Windows and Linux, available as network storage under Windows
+      # - ./windows_shared:/shared # Shared folder between Windows and Linux, available as network storage under Windows
       - ./windows.iso:/boot.iso
+      - ./oem:/oem
     restart: no
     stop_grace_period: 2m
